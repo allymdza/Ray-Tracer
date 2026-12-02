@@ -26,7 +26,10 @@ class vectores:
         return math.sqrt(math.pow(self.x, 2) + math.pow(self.y, 2) + math.pow(self.z, 2))
 
     def normalizar_vector(self):
-        norma = self.norma_vector
+        norma = self.norma_vector()
+        if norma == 0:
+            raise ValueError("La norma es 0, no podemos dividir entre cero")
+        
         return vectores(self.x / norma, self.y / norma, self.z / norma)
 
     def producto_cruz(self, vector2):
