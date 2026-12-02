@@ -4,15 +4,23 @@ from math import sqrt
 class esfera:
 
     def __init__(self, centro, radio):
+        if not isinstance(centro, vectores) or not isinstance(radio, (float, int)) or isinstance(radio, bool):
+            raise TypeError("La esfera se compone de un vector y un radio numerico")
+
+        if radio < 0:
+            raise ValueError("El radio debe de ser positivo")
+        
         self.centro = centro
         self.radio = radio
         #self.color = color 
 
     def intersecciona(self, rayo, hit_info, tmin = 0.001, tmax= float("inf")):
         oc = self.centro.resta_vectores(rayo.origen) #vector distancia desde el origen del rayo al centro de la esfera
+
         """a,b,c con base a la formual general para t con t^2d•d - 2td•(C-Q)+(C-Q)•(C-Q)-r^2 = 0
-        La formula sale de (C-P)•(C-P)=r^2 (la formula para ver si un vector pasa por la esfera) usando P(T) = Q + td (el rayo) como nuestro vector de interes
-         """
+        La formula sale de (C-P)•(C-P)=r^2 (la formula para ver si un vector pasa por la esfera) 
+        usando P(T) = Q + td (el rayo) como nuestro vector de interes"""
+        
         a = rayo.direccion.producto_punto(rayo.direccion)
         b = rayo.direccion.producto_punto(oc) * -2.00
         c = oc.producto_punto(oc) - (self.radio * self.radio) 
@@ -29,8 +37,12 @@ class esfera:
             if t < tmin or tmax < t: #si se pasa del limite
                 return False
 
+        punto = rayo.parametrica(t)
+        normal = punto.resta_vectores(self.centro).normalizar_vector()
+
         hit_info.t = t
-        hit_info.punto = rayo.parametrica(t)
+        hit_info.punto = punto
+        hit_info.normal = normal
 
         return True
 
