@@ -9,29 +9,25 @@ class vectores:
         self.x = x
         self.y = y
         self.z = z
-    def suma_vectores(self, vector2):
 
+    def suma_vectores(self, vector2):
         return vectores(self.x+vector2.x, self.y+vector2.y, self.z+vector2.z)
 
     def resta_vectores(self, vector2):
-
         return vectores(self.x-vector2.x, self.y-vector2.y, self.z-vector2.z)
 
     def producto_escalar(self, escalar: float):
-
         return vectores(self.x*escalar, self.y*escalar, self.z*escalar)
 
     def producto_punto(self, vector2):
-
         return (self.x*vector2.x) + (self.y*vector2.y) + (self.z*vector2.z)
 
     def norma_vector(self):
-
         return math.sqrt(math.pow(self.x, 2) + math.pow(self.y, 2) + math.pow(self.z, 2))
 
     def normalizar_vector(self):
-
-        return vectores(self.x / self.norma_vector(), self.y / self.norma_vector(), self.z / self.norma_vector())
+        norma = self.norma_vector
+        return vectores(self.x / norma, self.y / norma, self.z / norma)
 
     def producto_cruz(self, vector2):
         nx = (self.y * vector2.z)- (self.z * vector2.y)
