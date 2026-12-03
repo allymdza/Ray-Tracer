@@ -9,6 +9,7 @@ class hit_info:
         self.punto = vectores(0, 0, 0)
         self.t = 0.0
         self.normal = None
+        self.color = None
    
 
 class hit_lista:
@@ -54,6 +55,7 @@ class hit_lista:
                 info_hit.punto = info_temporal.punto
                 info_hit.t = info_temporal.t
                 info_hit.normal =info_temporal.normal
+                info_hit.color = info_temporal.color
 
         return toca_algo #si es falso el rayo va hasta el fondo
 
