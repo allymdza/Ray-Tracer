@@ -1,6 +1,16 @@
+import math
+from collections.abc import Iterable
 from vectores import vectores
 from rayo import rayo
 from hit import hit_info
+
+
+def validar_numero(valor, nombre):
+    if isinstance(valor, bool) or not isinstance(valor, (int, float)):
+        raise TypeError(f"{nombre} debe ser un número (int o float), no bool")
+    if not math.isfinite(valor):
+        raise ValueError(f"{nombre} debe ser un número finito")
+    return float(valor)
 
 
 class luz_puntual:
