@@ -4,6 +4,8 @@ from vectores import vectores
 class imagen:
 
     def __init__(self, altura, ancho):
+        if isinstance(altura, bool) or isinstance(ancho, bool) or not isinstance(altura, int) or not isinstance(ancho, int):
+            raise TypeError("Las dimensiones de la imagen deben ser enteros")
         if altura < 1 or ancho < 1:
             raise ValueError("No se puede generar la imagen")
         self.altura = altura
@@ -13,6 +15,15 @@ class imagen:
 class camara:
 
     def __init__(self, posicion, mirar_a, fov):
+        if not isinstance(posicion, vectores) or not isinstance(mirar_a, vectores):
+            raise TypeError("La posición y el punto mirar_a deben ser vectores")
+        if isinstance(fov, bool) or not isinstance(fov, (int, float)):
+            raise TypeError("El fov debe ser un número")
+        if fov <= 0 or fov >= 180:
+            raise ValueError("El fov debe estar entre 0 y 180 grados")
+        if posicion == mirar_a:
+            raise ValueError("La posición de la cámara y mirar_a no pueden ser iguales")
+        
         self.posicion = posicion
         self.mirar_a = mirar_a
         self.fov = fov
