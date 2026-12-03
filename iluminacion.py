@@ -111,3 +111,15 @@ class iluminador:
                 factor_luz += luz.intensidad * n_punto_l
         color_resultado = color.producto_escalar(factor_luz)
         return self.limitar_color(color_resultado)
+
+    def trazar_rayo(self, rayo_primario):
+        if not isinstance(rayo_primario, rayo):
+            raise TypeError("Debe ser un rayo válido")
+        info = hit_info()
+        if not self.objetos.primer_hit(rayo_primario, info, tmin=self.EPSILON):
+            return self.color_fondo
+        normal = info.normal
+        if rayo_primario.direccion.producto_punto(normal) > 0.0:
+            normal = normal.producto_escalar(-1.0)
+        color = info.color if info.color is not None else vectores(1.0, 1.0, 1.0)
+        return self.calcular_iluminacion(info.punto, normal, color)
