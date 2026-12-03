@@ -56,14 +56,24 @@ class iluminador:
 
     @staticmethod
     def limitar_color(color):
+        if not isinstance(color, vectores):
+            raise TypeError("El color debe ser un vector")
+        r = validar_numero(color.x, "La componente roja del color")
+        g = validar_numero(color.y, "La componente verde del color")
+        b = validar_numero(color.z, "La componente azul del color")
         return vectores(
-            min(1.0, max(0.0, color.x)),
-            min(1.0, max(0.0, color.y)),
-            min(1.0, max(0.0, color.z)),
+            min(1.0, max(0.0, r)),
+            min(1.0, max(0.0, g)),
+            min(1.0, max(0.0, b)),
         )
 
     def esta_en_sombra(self, punto, direccion_luz, distancia_luz):
-        tmax = distancia_luz - self.EPSILON
+        if not isinstance(punto, vectores) or not isinstance(direccion_luz, vectores):
+            raise TypeError("El punto y la dirección de la luz deben ser vectores")
+        distancia_val = validar_numero(distancia_luz, "La distancia a la luz")
+        if distancia_val < 0:
+            raise ValueError("La distancia a la luz no puede ser negativa")
+        tmax = distancia_val - self.EPSILON
         if tmax <= self.EPSILON:
             return False
         rayo_sombra = rayo(punto, direccion_luz)
@@ -75,6 +85,12 @@ class iluminador:
         )
 
     def calcular_iluminacion(self, punto, normal, color):
+        if (
+            not isinstance(punto, vectores)
+            or not isinstance(normal, vectores)
+            or not isinstance(color, vectores)
+        ):
+            raise TypeError("punto, normal y color deben ser vectores")
         norma_normal = normal.norma_vector()
         if norma_normal < self.TOLERANCIA_CERO:
             raise ValueError("La normal de la superficie no puede ser el vector nulo")
