@@ -1,12 +1,13 @@
 from vectores import vectores
 class plano:
 
-    def __init__(self, punto, normal):
+    def __init__(self, punto, normal, color=None):
         if not isinstance(punto, vectores) or not isinstance(normal, vectores):
             raise TypeError("El plano debe componerse por vectores")
         
         self.punto = punto
         self.normal = normal.normalizar_vector()
+        self.color = color if color is not None else vectores(1.0, 1.0, 1.0)
 
     def intersecciona(self, rayo, hit_info, tmin = 0.001, tmax= float("inf")):
         denom = rayo.direccion.producto_punto(self.normal) #si el rayo toca la normal (el producto punto es 0), es perpendicular al plano. no se tocan el rayo y plano
@@ -30,5 +31,6 @@ class plano:
         hit_info.t = t
         hit_info.punto = rayo.parametrica(t)
         hit_info.normal = self.normal
+        hit_info.color = self.color
 
         return True
