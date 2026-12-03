@@ -21,9 +21,17 @@ class camara:
         self.viewport_delta_vertical = None
         self.viewport_delta_horizontal = None
         self.pixel_centro = None
+        self.ancho = None  
+        self.altura = None
 
 
-    def calcular_viewport(self,imagen):
+    def calcular_viewport(self,img):
+
+        if not isinstance(img, imagen):
+            raise TypeError("Se esperaba un objeto de tipo imagen")
+
+        self.ancho = img.ancho
+        self.altura = img.altura
 
         #conviertiendo camara al origen
         w = self.posicion.resta_vectores(self.mirar_a).normalizar_vector() #atras, eje z. objeto -> camara
