@@ -8,7 +8,6 @@ class imagen:
             raise ValueError("No se puede generar la imagen")
         self.altura = altura
         self.ancho = ancho
-        self.ratio = ancho/altura
 
 class camara:
 
@@ -20,7 +19,7 @@ class camara:
 
         self.viewport_delta_vertical = None
         self.viewport_delta_horizontal = None
-        self.pixel_centro = None
+        self.pixel_centro = None #punto de partida 
 
 
     def calcular_viewport(self,imagen):
@@ -41,7 +40,7 @@ class camara:
         viewport_vertical = v.producto_escalar(-viewport_altura) #para emepzar arriba
         viewport_horizontal = u.producto_escalar(viewport_ancho)
 
-        #para moverse pixel a pixel
+        #para moverse pixel a pixel, tamaño del pixel
         self.viewport_delta_vertical = viewport_vertical.producto_escalar(1.0/imagen.altura)
         self.viewport_delta_horizontal = viewport_horizontal.producto_escalar(1.0/imagen.ancho) 
 
@@ -52,19 +51,27 @@ class camara:
 
         #centro de pixel
         movimiento_deltas = self.viewport_delta_vertical.suma_vectores(self.viewport_delta_horizontal).producto_escalar(0.5)
-        self.pixel_centro = viewport_mover_arriba.suma_vectores(movimiento_deltas)
+        self.pixel_centro = viewport_mover_arriba.suma_vectores(movimiento_deltas) #centro del primer pixel
 
+    def posicion_pixel(self, x, y):
+        if self.pixel_centro is None or self.viewport_delta_vertical is None or self.viewport_delta_horizontal is None:
+            raise ValueError("Primero hay que obtener las dimensiones del viewport")
 
+        if isinstance(x, bool) or isinstance(y, bool):
+            raise TypeError("Las dimensiones del pixel deben ser enteros")
 
+        if not isinstance(x, int) or not isinstance(y, int):
+            raise TypeError("Las dimensiones deben ser enteros")
 
+        if x < 0 or y < 0:
+            raise ValueError("Las dimensiones del pixel deben ser validas")
+
+        cuadricula_horizontal = self.viewport_delta_horizontal.producto_escalar(x)
+        cuadricula_vertical = self.viewport_delta_vertical.producto_escalar(y)
+
+        ubicacion_pixel = self.pixel_centro.suma_vectores(cuadricula_horizontal).suma_vectores(cuadricula_vertical)
+
+        return ubicacion_pixel
 
 
         
-
-
-
-
-
-
-
-    
