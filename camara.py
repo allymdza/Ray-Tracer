@@ -74,9 +74,21 @@ class camara:
         movimiento_deltas = self.viewport_delta_vertical.suma_vectores(self.viewport_delta_horizontal).producto_escalar(0.5)
         self.pixel_centro = viewport_mover_arriba.suma_vectores(movimiento_deltas)
 
-    def obtener_rayo(self, x, y):
-        desplazamiento_x = self.viewport_delta_horizontal.producto_escalar(x)
-        desplazamiento_y = self.viewport_delta_vertical.producto_escalar(y)
+    def obtener_rayo(self, x, y, offset_x=0.0, offset_y=0.0):
+        if self.pixel_centro is None:
+            raise RuntimeError("Debe llamar a calcular_viewport antes de obtener rayos")
+        if isinstance(x, bool) or isinstance(y, bool) or not isinstance(x, int) or not isinstance(y, int):
+            raise TypeError("Las coordenadas del píxel deben ser enteros")
+        if x < 0 or x >= self.ancho or y < 0 or y >= self.altura:
+            raise ValueError("Coordenadas de píxel fuera de los límites de la imagen")
+        if (
+            isinstance(offset_x, bool) or isinstance(offset_y, bool)
+            or not isinstance(offset_x, (int, float)) or not isinstance(offset_y, (int, float))
+        ):
+            raise TypeError("Los desplazamientos sub-píxel deben ser numéricos")
+
+        desplazamiento_x = self.viewport_delta_horizontal.producto_escalar(x + offset_x)
+        desplazamiento_y = self.viewport_delta_vertical.producto_escalar(y + offset_y)
         punto_pixel = (
             self.pixel_centro
             .suma_vectores(desplazamiento_x)
@@ -85,7 +97,6 @@ class camara:
 
         direccion = punto_pixel.resta_vectores(self.posicion)
         return rayo(self.posicion, direccion)
-
 
 
 
