@@ -55,15 +55,15 @@ class camara:
         rad = math.radians(self.fov)
         t = math.tan(rad/2) #solo una mitad para trig
         viewport_ancho = 2.0 * distancia * t  #trigonometria
-        viewport_altura = viewport_ancho * (imagen.altura/imagen.ancho)
+        viewport_altura = viewport_ancho * (img.altura/img.ancho)
 
         #construir. de izq a der, de arriba a abajo por ppm 
         viewport_vertical = v.producto_escalar(-viewport_altura) #para emepzar arriba
         viewport_horizontal = u.producto_escalar(viewport_ancho)
 
         #para moverse pixel a pixel
-        self.viewport_delta_vertical = viewport_vertical.producto_escalar(1.0/imagen.altura)
-        self.viewport_delta_horizontal = viewport_horizontal.producto_escalar(1.0/imagen.ancho) 
+        self.viewport_delta_vertical = viewport_vertical.producto_escalar(1.0/img.altura)
+        self.viewport_delta_horizontal = viewport_horizontal.producto_escalar(1.0/img.ancho) 
 
         #movernos al primer pixel (esquina izquiera sup pues es ppm)
         viewport_centro = self.posicion.resta_vectores(w.producto_escalar(distancia))
