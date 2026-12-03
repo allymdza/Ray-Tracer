@@ -31,3 +31,16 @@ python3 main.py escena.json salida.ppm
 #Ejecutar la suite de pruebas unitarias
 pytest
 ```
+
+## Reporte de rendimiento
+
+- **Equipo / CPU:** [Modelo de procesador y número de núcleos lógicos/físicos]
+- **Escena:** [Nombre del archivo JSON], [X] objetos, resolución `400x225`
+
+| Trabajadores ($N$) | Ejecución 1 (s) | Ejecución 2 (s) | Ejecución 3 (s) | Promedio $T_N$ (s) | *Speedup* ($T_1 / T_N$) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| 1 | | | | | |
+| 2 | | | | | |
+| 4 | | | | | |
+
+### Análisis con la ley de Amdahl
