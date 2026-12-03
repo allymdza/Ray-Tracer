@@ -3,7 +3,7 @@ from math import sqrt
 
 class esfera:
 
-    def __init__(self, centro, radio):
+    def __init__(self, centro, radio, color=None):
         if not isinstance(centro, vectores) or not isinstance(radio, (float, int)) or isinstance(radio, bool):
             raise TypeError("La esfera se compone de un vector y un radio numerico")
 
@@ -12,7 +12,7 @@ class esfera:
         
         self.centro = centro
         self.radio = radio
-        #self.color = color 
+        self.color = color if color is not None else vectores(1.0, 1.0, 1.0)
 
     def intersecciona(self, rayo, hit_info, tmin = 0.001, tmax= float("inf")):
         oc = self.centro.resta_vectores(rayo.origen) #vector distancia desde el origen del rayo al centro de la esfera
@@ -43,6 +43,7 @@ class esfera:
         hit_info.t = t
         hit_info.punto = punto
         hit_info.normal = normal
+        hit_info.color = self.color
 
         return True
 
