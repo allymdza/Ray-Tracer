@@ -18,7 +18,7 @@ class luz_puntual:
     def __init__(self, posicion, intensidad):
         if not isinstance(posicion, vectores):
             raise TypeError("La posición de la luz debe ser un vector")
-        intensidad_val = _validar_numero(intensidad, "La intensidad de la luz")
+        intensidad_val = validar_numero(intensidad, "La intensidad de la luz")
         if intensidad_val < 0:
             raise ValueError("La intensidad de la luz no puede ser negativa")
         self.posicion = posicion
@@ -38,7 +38,7 @@ class iluminador:
                 raise TypeError("luces debe ser una colección iterable de luces puntuales")
             for luz in luces:
                 self.agregar_luz(luz)
-        luz_amb_val = _validar_numero(luz_ambiental, "La luz ambiental")
+        luz_amb_val = validar_numero(luz_ambiental, "La luz ambiental")
         if luz_amb_val < 0:
             raise ValueError("La luz ambiental no puede ser negativa")
         self.objetos = objetos
@@ -48,6 +48,11 @@ class iluminador:
             if color_fondo is None
             else self.limitar_color(color_fondo)
         )
+
+    def agregar_luz(self, luz):
+        if not isinstance(luz, luz_puntual):
+            raise TypeError("Cada luz debe ser una instancia de luz_puntual")
+        self.luces.append(luz)
 
     @staticmethod
     def limitar_color(color):
