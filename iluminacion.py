@@ -16,22 +16,38 @@ def validar_numero(valor, nombre):
 class luz_puntual:
 
     def __init__(self, posicion, intensidad):
-        if intensidad < 0:
+        if not isinstance(posicion, vectores):
+            raise TypeError("La posición de la luz debe ser un vector")
+        intensidad_val = _validar_numero(intensidad, "La intensidad de la luz")
+        if intensidad_val < 0:
             raise ValueError("La intensidad de la luz no puede ser negativa")
         self.posicion = posicion
-        self.intensidad = float(intensidad)
+        self.intensidad = intensidad_val
 
 
 class iluminador:
     EPSILON = 0.001
     TOLERANCIA_CERO = 1e-8
 
-    def __init__(self, objetos, luces, luz_ambiental):
-        if luz_ambiental < 0:
+    def __init__(self, objetos, luces, luz_ambiental, color_fondo=None):
+        if objetos is None or not callable(getattr(objetos, "primer_hit", None)):
+            raise TypeError("objetos debe implementar un método primer_hit()")
+        self.luces = []
+        if luces is not None:
+            if not isinstance(luces, Iterable) or isinstance(luces, (str, bytes)):
+                raise TypeError("luces debe ser una colección iterable de luces puntuales")
+            for luz in luces:
+                self.agregar_luz(luz)
+        luz_amb_val = _validar_numero(luz_ambiental, "La luz ambiental")
+        if luz_amb_val < 0:
             raise ValueError("La luz ambiental no puede ser negativa")
         self.objetos = objetos
-        self.luces = luces
-        self.luz_ambiental = float(luz_ambiental)
+        self.luz_ambiental = luz_amb_val
+        self.color_fondo = (
+            vectores(0.0, 0.0, 0.0)
+            if color_fondo is None
+            else self.limitar_color(color_fondo)
+        )
 
     @staticmethod
     def limitar_color(color):
