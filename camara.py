@@ -1,5 +1,6 @@
 import math
 from vectores import vectores
+from rayo import rayo
 
 class imagen:
 
@@ -73,7 +74,17 @@ class camara:
         movimiento_deltas = self.viewport_delta_vertical.suma_vectores(self.viewport_delta_horizontal).producto_escalar(0.5)
         self.pixel_centro = viewport_mover_arriba.suma_vectores(movimiento_deltas)
 
+    def obtener_rayo(self, x, y):
+        desplazamiento_x = self.viewport_delta_horizontal.producto_escalar(x)
+        desplazamiento_y = self.viewport_delta_vertical.producto_escalar(y)
+        punto_pixel = (
+            self.pixel_centro
+            .suma_vectores(desplazamiento_x)
+            .suma_vectores(desplazamiento_y)
+        )
 
+        direccion = punto_pixel.resta_vectores(self.posicion)
+        return rayo(self.posicion, direccion)
 
 
 
