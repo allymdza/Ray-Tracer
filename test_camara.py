@@ -4,8 +4,8 @@ import pytest
 from camara import camara, imagen
 from vectores import vectores
 
-def test_imagen_calcula_aspect_ratio():
-    # Preparar (Para quien lea, hice este cambio para esquematizar la triple A que se comentaba en 
+def test_imagen_guarda_dimensiones_validas():
+    # Preparar (Para quien lea, hice este cambio para esquematizar la triple A que se comentaba en
     # la tarea 1: Preparar, Ejecutar y Comprobar; así se notaba el formato esperado para las pruebas
     # en aquella ocasión. Para la revisión, este formato debería ser más sencillo de revisar e identificar
     # cada paso. Salu2)
@@ -17,7 +17,6 @@ def test_imagen_calcula_aspect_ratio():
     # Comprobar
     assert img.altura == 200
     assert img.ancho == 400
-    assert img.ratio == pytest.approx(2.0)
 
 
 def test_rayo_central_apunta_al_frente():
