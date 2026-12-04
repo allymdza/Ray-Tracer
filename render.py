@@ -40,11 +40,11 @@ class render:
         if not callable(getattr(cam, "calcular_viewport", None)):
             raise TypeError("La camara debe tener un metodo calcular_viewport valido")
         
-        _validar_camara(cam)
+        _validar_camara(cam)        
         _validar_iluminador(ilum)
 
 
-    def __init__(self, imag, cam, trabajadores=1):
+    def __init__(self, imag, cam, ilum , trabajadores=1):
         if isinstance(trabajadores, bool):
             raise TypeError("Los trabajadores deben ser de tipo numerico")
 
@@ -57,6 +57,7 @@ class render:
         self.validar_parametros(imag, cam)
         self.imagen = imag
         self.camara = cam
+        self.iluminador = ilum
         self.trabajadores = trabajadores
 
     def render(self):
