@@ -28,7 +28,7 @@ ejecutable, el not callable da True y lanza el error"""
 
 class render:
     def validar_parametros(self, imag, cam, ilum):
-        if imag is None or cam is None:
+        if imag is None or cam is None or ilum is None:
             raise ValueError("Necesitamos parametros distintos de vacio")
 
         if isinstance(imag.ancho, bool) or isinstance(imag.altura, bool):
