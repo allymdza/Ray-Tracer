@@ -57,7 +57,7 @@ class render:
         if trabajadores < 1:
             raise ValueError("La cantidad de trabajadores debe ser valida")
 
-        self.validar_parametros(imag, cam)
+        self.validar_parametros(imag, cam, ilum)
         self.imagen = imag
         self.camara = cam
         self.iluminador = ilum
