@@ -64,7 +64,7 @@ class render:
         self.trabajadores = trabajadores
 
     def render(self):
-        self.validar_parametros(self.imagen, self.camara)
+        self.validar_parametros(self.imagen, self.camara, self.iluminador)
         self.camara.calcular_viewport(self.imagen)#calcular las dimensiones del viewport
 
         filas = [] #guardar el recorrido de los pixeles por fila
@@ -76,15 +76,17 @@ class render:
         else:
             max_trabajadores = min(self.trabajadores, self.imagen.altura)#escogemos el minimo entre el num de trabajadores o la cant de filas de la imagen
             ind_y = range(self.imagen.altura) #obtenemos los indices de las filas en secuencia
-            anchos = [self.imagen.ancho] * self.imagen.altura #crea la lista del ancho de cada fila, repite el ancho de la imagen tantas filas tenga
-            camaras = [self.camara] * self.imagen.altura #pone una ref a la camara ya configurada en cada posicion de la lista y asi cada tarea tiene su argumento camara
-
+            tarea = partial(
+                renderizar_fila,
+                ancho= self.imagen.ancho,
+                camara = self.camara,
+                iluminador = self.iluminador,
+            )
+            
             with ProcessPoolExecutor(max_workers=max_trabajadores) as executor:
             #crea el pool con tantos procesos como max_trabajadores y lo pone en executor, con el with, cierra y limpia procesos cuando terminan las filas o si hay un error
-                filas = list(executor.map(renderizar_fila, ind_y, anchos, camaras))
-                #manda cada tripleta de ind_y, ancho y camara a un proceso disponible para que ejecute renderizar_fila, empareja elemento por elemento los iterables y 
-                #reparte las tareas entre los procesos del pool, dvuelve un iterador y list espera a que terminen todas las filas y construye la lista final en orden.    
-        return filas
+                filas = list(executor.map(tarea, ind_y))
+        return [color for fila in filas for color in fila] #se aplana filas en una sola lista 
 
 
 #recorrer una sola fila, barriendo las columnas, esto sabe como construir una fila
@@ -106,8 +108,8 @@ def renderizar_fila(ind_fila, ancho, camara, iluminador):
 
     fila = []
     for x in range(ancho):
-        rayo_camara = camara.obtener_rayo(x,ind_fila)
-        color_pixel = iluminador.trazar_rayo(rayo_camara)
+        rayo_camara = camara.obtener_rayo(x,ind_fila) #genera el rayo del pixel
+        color_pixel = iluminador.trazar_rayo(rayo_camara) #calcula el color
         fila.append(color_pixel)
     return fila  
 
