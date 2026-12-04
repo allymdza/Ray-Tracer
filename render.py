@@ -70,7 +70,7 @@ class render:
         filas = [] #guardar el recorrido de los pixeles por fila
         if self.trabajadores == 1: #recorrido secuencial
             for y in range(self.imagen.altura): #range ya va de 0 a n-1
-                filas.append(renderizar_fila(y, self.imagen.ancho, self.camara)) 
+                filas.append(renderizar_fila(y, self.imagen.ancho, self.camara, self.iluminador)) 
                 #añadir al final la lista las filas renderizadas, en el indice y, hasta las columnas de la imagen
                 #y necesitamos la camara porque sabe las posiciones de los pixeles
         else:
