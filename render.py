@@ -18,10 +18,13 @@ trabajadores.
 def _validar_camara(cam):
     if cam is None or not callable(getattr(cam, "obtener_rayo", None)):
         raise TypeError("La cámara debe tener un método obtener_rayo válido")
-
 def _validar_iluminador(ilum):
     if ilum is None or not callable(getattr(ilum, "trazar_rayo", None)):
         raise TypeError("El iluminador debe tener un método trazar_rayo válido")
+"""Lo que hace getattr es buscar el metodo del objeto, si no lo tiene, devuelve None, y
+lo que hace callable revisa si lo que se obtuvo se puede ejecutar como metodo o funcion, si no existe o no es
+ejecutable, el not callable da True y lanza el error"""
+
 
 class render:
     def validar_parametros(self, imag, cam, ilum):
@@ -85,7 +88,7 @@ class render:
 
 
 #recorrer una sola fila, barriendo las columnas, esto sabe como construir una fila
-def renderizar_fila(ind_fila, ancho, camara):
+def renderizar_fila(ind_fila, ancho, camara, iluminador):
     if isinstance(ind_fila, bool) or isinstance(ancho, bool):
         raise TypeError("Valores inválidos para *y* o para el numero de columnas de la fila")
 
@@ -98,18 +101,14 @@ def renderizar_fila(ind_fila, ancho, camara):
     if ancho < 1:
         raise ValueError("El ancho debe ser mayor o igual a 1")
     
-    #aseguramos que la camara exista y que pueda calcular la posicion de los pixeles
-    if camara is None or not callable(getattr(camara, "posicion_pixel", None)):
-        raise TypeError("La camara debe tener un metodo posicion_pixel valido")
-
-    """Lo que hace getattr es buscar el metodo del objeto, si no lo tiene, devuelve None, y
-    lo que hace callable revisa si lo que se obtuvo se puede ejecutar como metodo o funcion, si no existe o no es
-    ejecutable, el not callable da True y lanza el error"""
+    _validar_camara(camara)
+    _validar_iluminador(iluminador)
 
     fila = []
     for x in range(ancho):
-        pos = camara.posicion_pixel(x, ind_fila)
-        fila.append(pos)
+        rayo_camara = camara.obtener_rayo(x,ind_fila)
+        color_pixel = iluminador.trazar_rayo(rayo_camara)
+        fila.append(color_pixel)
     return fila  
 
 """
