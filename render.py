@@ -1,11 +1,27 @@
 from camara import camara
 from camara import imagen
 from concurrent.futures import ProcessPoolExecutor
+from functools import partial 
+from iluminacion import iluminador
 #concurrent.futures es una biblioteca que permite ejecutar tareas en paralelo, y ProcessPollExecutor
 #crea pools, que son como grupos de trabajadores, es decir, procesos independientes; cada trabajador 
 #tiene su propio intérprete y su propia memoria, en Python existe algo llamado Global Interpreter Lock)
 #que impide que varios hilos de un mismo proceso ejecuten código Python puro en paralelo al mismo tiempo, 
 #y esto digamos, se "evade" con la funcion que importamos.
+''' 
+la biblioteca functools nos proporciona la función functools.partial que crea una nueva función a 
+partir de otra dejando fijados ciertos argumentos posicionales o con nombre, lo cual nos permite pasar 
+dichos argumentos fijos de forma limpia y explícita a executor.map cuando se renderiza en paralelo con varios
+trabajadores.
+'''
+
+def _validar_camara(cam):
+    if cam is None or not callable(getattr(cam, "obtener_rayo", None)):
+        raise TypeError("La cámara debe tener un método obtener_rayo válido")
+
+def _validar_iluminador(ilum):
+    if ilum is None or not callable(getattr(ilum, "trazar_rayo", None)):
+        raise TypeError("El iluminador debe tener un método trazar_rayo válido")
 
 class render:
     def validar_parametros(self, imag, cam):
