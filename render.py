@@ -24,7 +24,7 @@ def _validar_iluminador(ilum):
         raise TypeError("El iluminador debe tener un método trazar_rayo válido")
 
 class render:
-    def validar_parametros(self, imag, cam):
+    def validar_parametros(self, imag, cam, ilum):
         if imag is None or cam is None:
             raise ValueError("Necesitamos parametros distintos de vacio")
 
@@ -40,9 +40,8 @@ class render:
         if not callable(getattr(cam, "calcular_viewport", None)):
             raise TypeError("La camara debe tener un metodo calcular_viewport valido")
         
-        if not callable(getattr(cam, "posicion_pixel", None)):
-            raise TypeError("La camara debe tener un metodo posicion_pixel valido")
-
+        _validar_camara(cam)
+        _validar_iluminador(ilum)
 
 
     def __init__(self, imag, cam, trabajadores=1):
