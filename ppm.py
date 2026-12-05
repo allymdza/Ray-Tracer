@@ -29,7 +29,7 @@ def colores_int(color):
     return rojo, verde, azul
 
 def escribir_ppm(nombre_archivo, ancho, alto, pixeles):
-    if not isinstance(nombre_archivo, (str, Path)) or not nombre_archivo.strip(): #para que sea una cadena valida y no vacia
+    if not isinstance(nombre_archivo, (str, Path)) or not str(nombre_archivo).strip(): #para que sea una cadena valida y no vacia
         raise TypeError("El nombre del archivo debe de ser válido")
     
     if isinstance(ancho, bool) or isinstance(alto, bool):
