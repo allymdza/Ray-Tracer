@@ -18,7 +18,10 @@ def main():
     args = parser.parse_args()
 
     if args.archivo is None:
-        parser.error("Debe de indicarse un archivo") 
+        parser.error("Debe de indicarse un archivo")
+
+    if args.trabajadores < 1:
+        parser.error("--trabajadores debe ser mayor o igual a 1")     
 
     ruta = Path(args.archivo) 
 
@@ -30,6 +33,30 @@ def main():
         print("No es JSON")
         sys.exit(1)
 
+    #hay que construir la escena
+    try:
+        datos = cargar_escena(str(ruta))
+    except ErrorEscena as e:
+        print(f"Error en la escena: {e}", file=sys.stderr)
+        sys.exit(1)
+
+    img = datos["imagen"]
+    cam = datos["camara"]
+    ilum = datos["iluminador"]
+
+    #primero hay que crear los rayos, luego ver si tiene inntersecciones,
+    #calcular la iluminacion de cada pixel y hacer el renderizado
+    motor = render(
+        imag=img,
+        cam=cam,
+        ilum=ilum,
+        trabajadores=args.trabajadores,
+    )
+    pixeles = motor.render()
+
+    #crear el ppm
+    escribir_ppm(args.salida, img.ancho, img.altura, pixeles)
+    print(f"Imagen guardada en {args.salida}")
 
 if __name__ == "__main__":
     main()
