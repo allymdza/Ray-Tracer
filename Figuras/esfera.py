@@ -7,7 +7,7 @@ class esfera:
         if not isinstance(centro, vectores) or not isinstance(radio, (float, int)) or isinstance(radio, bool):
             raise TypeError("La esfera se compone de un vector y un radio numerico")
 
-        if radio <= 0 or isinstance(radio, float("inf")):
+        if radio < 0:
             raise ValueError("El radio debe de ser positivo")
         
         self.centro = centro
