@@ -180,3 +180,66 @@ def test_renderizar_fila_rechaza_argumentos_invalidos(ind_fila, ancho):
 
     with pytest.raises((TypeError, ValueError)):
         renderizar_fila(ind_fila, ancho, cam, ilum)
+        
+        
+
+def test_render_imagen_1x1_con_multiples_trabajadores():
+    img = imagen(1, 1)  # altura=1, ancho=1
+    cam = camara(vectores(0, 0, 5), vectores(0, 0, 0), 90)
+    escena = hit_lista()
+    ilum = iluminador(
+        objetos=escena,
+        luces=[],
+        luz_ambiental=0.0,
+        color_fondo=vectores(0.25, 0.5, 0.75),
+    )
+
+    pixeles_1 = render(img, cam, ilum, trabajadores=1).render()
+    pixeles_4 = render(img, cam, ilum, trabajadores=4).render()
+
+    assert len(pixeles_1) == 1
+    assert pixeles_1 == pixeles_4
+    assert pixeles_1[0] == vectores(0.25, 0.5, 0.75)
+
+
+def test_render_escena_sin_luz_ni_luz_ambiental_da_negro_en_figuras():
+    img = imagen(8, 8)
+    cam = camara(vectores(0, 0, 5), vectores(0, 0, 0), 90)
+
+    escena = hit_lista()
+    escena.agregar(esfera(vectores(0, 0, 0), 2.5, vectores(0.9, 0.4, 0.2)))
+
+    ilum = iluminador(
+        objetos=escena,
+        luces=[luz_puntual(vectores(2, 2, 5), 0.0)],
+        luz_ambiental=0.0,
+        color_fondo=vectores(0.1, 0.1, 0.1),
+    )
+
+    pixeles = render(img, cam, ilum, trabajadores=2).render()
+
+    assert len(pixeles) == img.ancho * img.altura
+    assert any(px == vectores(0.0, 0.0, 0.0) for px in pixeles)
+    assert any(px == vectores(0.1, 0.1, 0.1) for px in pixeles)
+
+
+def test_render_no_muta_configuracion_de_camara_ni_iluminador():
+    img = imagen(4, 5)
+    pos_inicial = vectores(0, 0, 5)
+    mirar_inicial = vectores(0, 0, 0)
+    cam = camara(pos_inicial, mirar_inicial, 90)
+
+    escena = hit_lista()
+    escena.agregar(esfera(vectores(0, 0, 0), 1.0, vectores(0.8, 0.2, 0.2)))
+    luces = [luz_puntual(vectores(3, 4, 5), 1.0)]
+    fondo = vectores(0.2, 0.3, 0.4)
+    ilum = iluminador(objetos=escena, luces=luces, luz_ambiental=0.2, color_fondo=fondo)
+
+    render(img, cam, ilum, trabajadores=2).render()
+
+    assert cam.posicion == pos_inicial
+    assert cam.mirar_a == mirar_inicial
+    assert cam.fov == 90
+    assert len(ilum.luces) == 1
+    assert ilum.luz_ambiental == 0.2
+    assert ilum.color_fondo == fondo
