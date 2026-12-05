@@ -1,0 +1,82 @@
+import json
+import pytest
+from escena import ErrorEscena, cargar_escena, leer_escena, validar_escena
+
+def escena_valida_dict():
+    return {
+        "imagen": {"ancho": 320, "alto": 200},
+        "camara": {
+            "posicion": [0, 1, 3],
+            "mira_a": [0, 0, -3],
+            "fov": 60,
+        },
+        "fondo": [0.2, 0.4, 0.8],
+        "luz_ambiental": 0.15,
+        "luces": [
+            {"posicion": [5, 5, 2], "intensidad": 1.0},
+        ],
+        "objetos": [
+            {
+                "tipo": "esfera",
+                "centro": [0, 0, -3],
+                "radio": 1.0,
+                "color": [0.9, 0.2, 0.1],
+            },
+            {
+                "tipo": "plano",
+                "punto": [0, -1, 0],
+                "normal": [0, 1, 0],
+                "color": [0.7, 0.7, 0.7],
+            },
+        ],
+    }
+
+def test_cargar_escena_valida(tmp_path):
+    ruta = escribir_json(tmp_path, "escena_ok.json", escena_valida_dict())
+
+    resultado = cargar_escena(str(ruta))
+
+    assert set(resultado.keys()) == {
+        "imagen",
+        "camara",
+        "fondo",
+        "luz_ambiental",
+        "luces",
+        "objetos",
+        "iluminador",
+    }
+    assert resultado["imagen"].ancho == 320
+    assert resultado["imagen"].altura == 200
+    assert resultado["luz_ambiental"] == pytest.approx(0.15)
+    assert len(resultado["luces"]) == 1
+    assert len(resultado["objetos"].objetos) == 2
+
+def test_luz_ambiental_negativa():
+    datos = escena_valida_dict()
+    datos["luz_ambiental"] = -0.01
+    with pytest.raises(ErrorEscena):
+        validar_escena(datos)    
+
+def test_luces_vacia():
+    datos = escena_valida_dict()
+    datos["luces"] = []
+    with pytest.raises(ErrorEscena, match="vacia"):
+        validar_escena(datos)
+
+def test_objetos_vacia_y_tipo_desconocido():
+    datos = escena_valida_dict()
+    datos["objetos"] = []
+    with pytest.raises(ErrorEscena, match="vacia"):
+        validar_escena(datos)
+
+    datos["objetos"] = [{"tipo": "cono"}]
+    with pytest.raises(ErrorEscena, match="objeto valido"):
+        validar_escena(datos)       
+
+def test_plano_normal_cero():
+    datos = escena_valida_dict()
+    datos["objetos"] = [
+        {"tipo": "plano", "punto": [0, 0, 0], "normal": [0, 0, 0], "color": [1, 1, 1]}
+    ]
+    with pytest.raises(ErrorEscena, match="normal son 0"):
+        validar_escena(datos)                 
