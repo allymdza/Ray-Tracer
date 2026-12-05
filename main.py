@@ -21,7 +21,7 @@ def main():
         parser.error("Debe de indicarse un archivo")
 
     if args.trabajadores < 1:
-        parser.error("--trabajadores debe ser mayor o igual a 1")     
+        parser.error("--trabajadores debe ser mayor o igual a 1")
 
     ruta = Path(args.archivo) 
 
@@ -54,9 +54,10 @@ def main():
     )
     pixeles = motor.render()
 
-    #crear el ppm
-    escribir_ppm(args.salida, img.ancho, img.altura, pixeles)
-    print(f"Imagen guardada en {args.salida}")
+    #crear el ppm con el nombre del json
+    salida = ruta.with_suffix(".ppm")
+    escribir_ppm(str(salida), img.ancho, img.altura, pixeles)
+    print(f"Imagen guardada en {salida}")    
 
 if __name__ == "__main__":
     main()
