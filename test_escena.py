@@ -270,5 +270,4 @@ def test_cargar_escena_no_pasa(tmp_path):
     ruta = tmp_path / "escena.json"
     ruta.write_text(json.dumps(escena))
     with pytest.raises(ErrorEscena):
-        cargar_escena(ruta)
-        
+        cargar_escena(ruta)     
