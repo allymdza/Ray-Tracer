@@ -22,8 +22,9 @@ Python es un lenguaje interpretado, por lo que no requiere compilación previa.
 python3 -m venv .venv
 source .venv/bin/activate
 
-# Ejecutar el programa (IMPROVISADO CAMBIAR DESPUÉS)
-python3 main.py escena.json salida.ppm
+# Ejecutar el programa 
+python3 main.py escena.json salida.ppm -- trabajadores n
+    con n el número de trabajadores
 ```
 
 ## Pruebas
