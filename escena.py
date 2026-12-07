@@ -98,8 +98,8 @@ def validar_camara(seccion):
     if fov >= 180:
         raise ErrorEscena("fov debe ser menor a 180")
 
-def validar_fondo(seccion):
-    validar_color(seccion["fondo"])
+def validar_fondo(fondo):
+    validar_color(fondo)
 
 def validar_luz_ambiental(seccion):
     numero_no_negativo(seccion["luz_ambiental"])
@@ -157,7 +157,7 @@ def validar_escena(datos):
     estructura_valida(datos)
     validar_imagen(datos["imagen"])
     validar_camara(datos["camara"])
-    validar_fondo(datos)
+    validar_fondo(datos["fondo"])
     validar_luz_ambiental(datos)
     validar_luces(datos["luces"])
     validar_objetos(datos["objetos"])
@@ -201,7 +201,7 @@ def construir_escena(datos):
     luz_ambiental = datos["luz_ambiental"]
     luces = construir_luces(datos["luces"])
     objetos = construir_objetos(datos["objetos"])
-    ilum = iluminador(objetos, luces, luz_ambiental)
+    ilum = iluminador(objetos, luces, luz_ambiental, color_fondo = fondo)
     return {
         "imagen": img,
         "camara": cam,
