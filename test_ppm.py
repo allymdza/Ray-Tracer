@@ -45,7 +45,7 @@ def test_imagen_3X2(tmp_path):
         vectores(1, 0, 0), vectores(0, 1, 0), vectores(0, 0, 1),
         vectores(1, 1, 0), vectores(0, 1, 1), vectores(1, 0, 1),
     ]
-    escribir_ppm(ruta, 3, 2, pixeles)
+    escribir_ppm(str(ruta), 3, 2, pixeles)
     r = ruta.read_text()
     assert r == (
         "P3\n"
