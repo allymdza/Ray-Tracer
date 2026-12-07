@@ -11,7 +11,12 @@ def main():
     parser = argparse.ArgumentParser(
         description ="Lee una escena, la renderiza y crea una imagen ppm")
     parser.add_argument(
-        'archivo', nargs= "?", help='Nombre de archivo Json donde se lee la escena')
+        'archivo',
+        help = 'Archivo JSON que contiene la escena')
+    parser.add_argument(
+        'salida',
+        help = 'Nombre del archivo PPM que se generará'
+    )
     parser.add_argument(
         '--trabajadores', type=int, default=1, help="Trabajadores para renderizar")
 
@@ -33,6 +38,14 @@ def main():
         print("No es JSON")
         sys.exit(1)
 
+    salida = Path(args.salida)
+
+    if salida.suffix.lower() != ".ppm":
+        parser.error("El archivo de salida debe tener extensión .ppm")
+
+    if not ruta.is_file():
+        parser.error("La ruta indicada no corresponde a un archivo")        
+
     #hay que construir la escena
     try:
         datos = cargar_escena(str(ruta))
@@ -44,8 +57,7 @@ def main():
     cam = datos["camara"]
     ilum = datos["iluminador"]
 
-    #primero hay que crear los rayos, luego ver si tiene inntersecciones,
-    #calcular la iluminacion de cada pixel y hacer el renderizado
+    #crear el renderizador y generar los pixeles
     motor = render(
         imag=img,
         cam=cam,
@@ -54,8 +66,8 @@ def main():
     )
     pixeles = motor.render()
 
-    #crear el ppm con el nombre del json
-    salida = ruta.with_suffix(".ppm")
+    #crear el ppm 
+    salida = Path(args.salida)
     escribir_ppm(str(salida), img.ancho, img.altura, pixeles)
     print(f"Imagen guardada en {salida}")    
 
