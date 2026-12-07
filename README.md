@@ -5,10 +5,10 @@ Proyecto final de Ray Tracer desarrollado en Python utilizando la biblioteca est
 ## Integrantes
 - Guadalupe Balanzar Ruth Sarai
 - Campos Mendoza Alondra
-- 
--
--
--
+- Mendoza Aragón Edith Alejandra
+- Correa Merino Fernanda
+- Pérez Hernández Francisco Gadiel 	
+- Mondragón Ceballos Evelyn Vianey
 
 ## Lenguaje y requisitos
 - **Lenguaje:** Python 3.x 
