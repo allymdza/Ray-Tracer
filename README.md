@@ -33,6 +33,15 @@ python3 main.py escena.json salida.ppm -- trabajadores n
 pytest
 ```
 
+## Escenas
+| Escena | Imagen |
+|---|---|
+| escena_rendimiento.json | ![](escena1.png) |
+| escena_rendimiento2.json | ![](escena2.png) |
+| escena_rendimiento3.json | ![](escena3.png) |
+
+
+
 ## Reporte de rendimiento
 
 - **Equipo / CPU:** AMD Ryzen 5 7535HS with Radeon Graphics, 12 núcleos lógicos
