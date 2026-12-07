@@ -157,11 +157,10 @@ def validar_escena(datos):
     estructura_valida(datos)
     validar_imagen(datos["imagen"])
     validar_camara(datos["camara"])
-    validar_fondo(datos)
+    validar_fondo(datos["fondo"])
     validar_luz_ambiental(datos)
     validar_luces(datos["luces"])
     validar_objetos(datos["objetos"])
-    validar_fondo(datos["fondo"])
 
 def a_vector(lista):
     return vectores(lista[0], lista[1], lista[2])
