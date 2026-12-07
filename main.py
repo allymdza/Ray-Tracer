@@ -19,6 +19,8 @@ def main():
     )
     parser.add_argument(
         '--trabajadores', type=int, default=1, help="Trabajadores para renderizar")
+    parser.add_argument(
+        '--muestras', type=int, default=1, help="Subdivisiones por lado para multimuestreo en cuadrícula regular (N x N rayos por píxel)",)
 
     args = parser.parse_args()
 
@@ -27,6 +29,9 @@ def main():
 
     if args.trabajadores < 1:
         parser.error("--trabajadores debe ser mayor o igual a 1")
+
+    if args.muestras < 1:
+        parser.error("--muestras debe ser mayor o igual a 1")
 
     ruta = Path(args.archivo) 
 
@@ -63,6 +68,7 @@ def main():
         cam=cam,
         ilum=ilum,
         trabajadores=args.trabajadores,
+        muestras=args.muestras,
     )
     pixeles = motor.render()
 
