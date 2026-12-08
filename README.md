@@ -43,7 +43,7 @@ python3 -m pytest Tests
 | escena_bob.json | ![](escena_bob.png) |
 
 
-## Reporte de rendimiento (sin extras)
+## Reporte de rendimiento
 
 - **Equipo / CPU:** AMD Ryzen 5 7535HS with Radeon Graphics, 12 núcleos lógicos
 - **Escena:** `escena_rendimiento.json`, 6 objetos: 4 esferas y 2 planos, resolución `400x225`
