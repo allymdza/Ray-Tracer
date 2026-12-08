@@ -35,6 +35,8 @@ Proyecto final - Ray tracer
 | Herramienta | Versión o modelo, si lo saben |
 |---|---|
 | Gemini | 4 Hydrogen |
+| Gemini | Automático |
+| ChatGPT | ChatGPT6 |
 
 > Cuenta también el autocompletado del editor (Copilot y similares). Si sólo
 > fue eso, basta con decirlo en un renglón y seguir al punto 4.
