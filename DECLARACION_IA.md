@@ -16,11 +16,6 @@ Proyecto final - Ray tracer
 **Fecha:**
 7 de diciembre de 2026
 
-> Esta declaración es obligatoria en toda tarea, práctica y en el proyecto final.
-> **No da ni quita puntos**: es un reporte adicional que se revisa aparte y se
-> devuelve con comentarios. **No se evalúa cuánta IA usaron**, sino si pueden
-> dar cuenta de lo que entregaron.
-
 ---
 
 ## 0. ¿Se usó IA en esta actividad?
@@ -36,6 +31,7 @@ Proyecto final - Ray tracer
 |---|---|
 | Gemini | 4 Hydrogen |
 | Gemini | Automático |
+| Chat GPT | GPT-6 |
 
 > Cuenta también el autocompletado del editor (Copilot y similares). Si sólo
 > fue eso, basta con decirlo en un renglón y seguir al punto 4.
@@ -51,11 +47,9 @@ Proyecto final - Ray tracer
 | Para generar las pruebas de iluminacion.py | test_iluminacion.py |
 | Le pedí que me ayudara a elegir un margen de tolerancia adecuado de decimales para vectores | vectores.py |
 | Pedí un formato de tabla para la parte del reporte de rendimiento | README.md |
-| Para generar las pruebas de casos frontera del render | test_render.py
-
-
-> Sean específicos. *"Para la tarea"* no dice nada.
-> *"Para generar las pruebas de `minimo_de_llaves`"* sí.
+| Para generar las pruebas de casos frontera del render | test_render.py |
+| Para saber como utlizar mejor Git y evitar crear conflictos innecesarios | flujo de Git e implementación (o intento de) git flow |
+| Identificación de errores y sugerencias para mejorar las validaciones | escena.py
 
 ---
 
@@ -89,6 +83,23 @@ Dame una plantilla base en formato md para hacer el reporte de rendimiento (le a
 
 ``` 
 Tengo que ejecutar una escena y tomar el tiempo con 1, 2, 4 y 8 trabajadores pero no sé como hacerlo, ayúdame en esta parte
+``` 
+
+```
+- cada que suba un commit a la rama, se sube automáticamente a gitHub o no? o lo tengo que hacer otra vez?
+- para subir cambios, primero es git commit y luego git add y luego git push?
+- y si no quiero poner ese archivo como commit inicial?
+- cómo puedo subir una rama nueva a gitHub?
+- y si la regué e hice un pr a la rama main, pero no era a la main, era a la de develop, hay manera de quitar ese merge sin perder todo lo que ya tenemos?
+```
+
+```
+holi, mira, ya llevamos este avance, ¿puedes decirme qué es lo que hace falta por fi?"
+```
+
+```
+O puedooo, solo copiar el de los test, bueno hacerlo en el archivo correspondiente yyyy después borrarlo?
+>>>>>>> dd15090 (docs; se llena declaracion de ia)
 ```
 
 ---
@@ -106,15 +117,30 @@ Tengo que ejecutar una escena y tomar el tiempo con 1, 2, 4 y 8 trabajadores per
 | Desglosó una explicación de casos frontera que deberían ser considerados para ver que el render funcionaba al 100  y además código para alguno de estos casos que pedi explicación detallada de como funcionaba | Modificado | Hubo casos que no había considerado/ocurrido y los incorporé para probar el render lo máximo posible | render.py / test: ampliar cobertura de casos borde y sombras en render |
 | Solo me dió el formato de la tabla para el readme | Aceptado | Fue el formato de tabla que quería añadir | README.md / docs: estructura de reporte de rendimiento |
 | Generó un script para poder tomar el tiempo con cada uno de los distintso trabajadores | Modificado | lo probé y funcionó bien, también porque encontré en internet una manera similiar de crear el script | No quedó registrado porque solo utilicé para ver el tiempo y usarlo en el reporte |  
+|git fetch origin, git switch develop, git pull --ff-only origin develop, git fetch origin, git switch --track origin/feat/iluminacion| Aceptado | investigue en algunos foros si es realidad esos comandos eran validos, y varios coincidian en que si, y despues de ocuparlos por un rato, me fui acostumbrando a utilizarlos | No aplica |
+|En el escena.py que aparece actualmente en develop, el iluminador se construye así ilum = iluminador(objetos, luces, luz_ambiental) Pero en la versión que me compartiste anteriormente ya habías corregido esto: ilum = iluminador(    objetos,    luces,    luz_ambiental,    color_fondo=fondo)¡Esa segunda versión es la que necesitamos! Si no pasamos el fondo, el iluminador utiliza negro por defecto cuando un rayo no encuentra ningún objeto.| Aceptado | despues de realizar esas correciones y pedirle que me explicara el por que, funcionan los los test, ya que se pedia informacion de más, o estaba mal especificado en pedir el color del fondo | 671ba66 | 
 
-> **"Lo descartamos" es una respuesta excelente**, si dicen por qué.
-> Una declaración donde todo se aceptó sin cambios es una declaración que
-> no muestra criterio.
+### 4.1 Si la usaron para el análisis: el contraste
 
+Se les pidió intentarlo primero por su cuenta. Si lo hicieron así:
+
+| | |
+|---|---|
+| ¿Qué encontró la herramienta que ustedes **no** habían notado? | Que hacía falta modificar algunos archivos que utilizaban iluminacion, y que habiamos olvidado modificar|
+| ¿Qué **no** encontró, que en este curso sí consideramos un problema? | |
+
+> La segunda es la que más nos interesa. Una herramienta suele no señalar la
+> duplicación de código, porque el programa funciona igual. Ustedes ya saben
+> por qué eso sí importa.
+>
+> Si no usaron IA para el análisis, escriban *"no aplica"*.
+>>>>>>> dd15090 (docs; se llena declaracion de ia)
 
 ### 4.2 ¿Cómo verificaron que lo que incorporaron era correcto?
 
-Se investigo aparte en el internet, usando videos, foros y paginas donde explicaban el concepto con el contexto de Ray Tracer. Se usó también como fuente el libro "The Ray Tracer Challenge: A Test-Driven Guide to Your First 3D Renderer" de Jamis Buck
+Se investigo aparte en el internet, usando videos, foros y paginas donde explicaban el concepto con el contexto de Ray Tracer. Se usó también como fuente el libro "The Ray Tracer Challenge: A Test-Driven Guide to Your First 3D Renderer" de Jamis Buck.
+
+Corriendo las pruebas y verificando que ahora si los test funcionan, y justo lo que vimos en el curso, de que si una prueba no pasa, no hay solo que modificar las pruebas, sino ver realmente por qué esta fallando.
 
 Al hacerse las pruebas se vio que si eran necesario considerar casos que no vimos por nosotros mismo. 
 
@@ -139,6 +165,8 @@ Para el caso en donde pedí generar algunas pruebas para el render, me dió una 
 
 Investigar más afondo para resolver dudas con la IA en vez de pedir que explique el concepto desde cero.
 
+Revisar bien los archivos y tener en cuenta que si modifique algun archivo, puede que otro archivo tambien se deba de modificar.
+
 ---
 
 ## Firma
@@ -147,7 +175,9 @@ Investigar más afondo para resolver dudas con la IA en vez de pedir que expliqu
 > independientemente de las herramientas que hayamos utilizado.
 
 | Nombre | Número de cuenta |
-| Mendoza Aragón Edith Alejandra | 323238702 |  
-| Correa Merino Fernanda | 323145673 |   
-| Pérez Hernández Francisco Gadiel | 323183839 |  
-| Guadalupe Balanzar Ruth Sarai | 426008031 |
+|---|---|
+| Mendoza Aragón Edith Alejandra | 323238702 |
+| Correa Merino Fernanda | 323145673 |
+| Pérez Hernández Francisco Gadiel | 323183839 |
+| Campos Mendoza Alondra | 323143363 |
+| Guadalupe Balanzar Ruth Sarai | 426008031
