@@ -23,7 +23,7 @@ python3 -m venv .venv
 source .venv/bin/activate
 
 # Ejecutar el programa 
-python3 main.py escena.json salida.ppm -- trabajadores n
+python3 main.py escena.json salida.ppm --trabajadores n
     con n el número de trabajadores
 ```
 
