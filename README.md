@@ -42,7 +42,7 @@ python3 -m pytest Tests
 
 
 
-## Reporte de rendimiento
+## Reporte de rendimiento (sin extras)
 
 - **Equipo / CPU:** AMD Ryzen 5 7535HS with Radeon Graphics, 12 núcleos lógicos
 - **Escena:** `escena_rendimiento.json`, 6 objetos: 4 esferas y 2 planos, resolución `400x225`
