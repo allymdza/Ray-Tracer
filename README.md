@@ -39,7 +39,7 @@ python3 -m pytest Tests
 | escena_rendimiento.json | ![](escena1.png) |
 | escena_rendimiento2.json | ![](escena2.png) |
 | escena_rendimiento3.json | ![](escena3.png) |
-
+| escena_fin.json | ![](demo_4.png) |
 
 
 ## Reporte de rendimiento
