@@ -2,6 +2,7 @@ import json
 from vectores import vectores
 from Figuras.plano import plano
 from Figuras.esfera import esfera
+from Figuras.cubo import cubo
 from camara import imagen
 from camara import camara
 from iluminacion import luz_puntual
@@ -155,6 +156,17 @@ def validar_plano(objeto):
     validar_color(color)
     validar_reflectividad(objeto)
 
+def validar_cubo(objeto):
+    oblig = ["centro", "lado", "color"]
+    validar_campos(objeto, oblig)
+    centro = objeto["centro"]
+    lado = objeto["lado"]
+    color = objeto["color"]
+    validar_tripleta(centro)
+    numero_positivo(lado)
+    validar_color(color)
+    validar_reflectividad(objeto)
+
 def validar_objetos(objetos):
     if not isinstance(objetos, list):
         raise ErrorEscena("debe ser una lista")
@@ -168,6 +180,8 @@ def validar_objetos(objetos):
             validar_esfera(objeto)
         elif tipo == "plano":
             validar_plano(objeto)
+        elif tipo == "cubo":
+            validar_cubo(objeto)
         else:
             raise ErrorEscena("no es un objeto valido")
 
@@ -205,10 +219,13 @@ def construir_objetos(objetos):
         tipo = objeto["tipo"]
         refl = objeto.get("reflectividad", 0.0)
         if tipo == "esfera":
-            obj = esfera(a_vector(objeto["centro"]), radio = objeto["radio"], reflectividad = refl)
+            obj = esfera(a_vector(objeto["centro"]), radio=objeto["radio"], reflectividad=refl)
             obj.color = a_vector(objeto["color"])
         elif tipo == "plano":
-            obj = plano(a_vector(objeto["punto"]), a_vector(objeto["normal"]), reflectividad = refl)
+            obj = plano(a_vector(objeto["punto"]), a_vector(objeto["normal"]), reflectividad=refl)
+            obj.color = a_vector(objeto["color"])
+        elif tipo == "cubo":
+            obj = cubo(a_vector(objeto["centro"]), lado=objeto["lado"], reflectividad=refl)
             obj.color = a_vector(objeto["color"])
         escena_objetos.agregar(obj)
     return escena_objetos
