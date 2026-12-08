@@ -73,26 +73,6 @@ class camara:
         movimiento_deltas = self.viewport_delta_vertical.suma_vectores(self.viewport_delta_horizontal).producto_escalar(0.5)
         self.pixel_centro = viewport_mover_arriba.suma_vectores(movimiento_deltas)  # centro del primer pixel
 
-    def posicion_pixel(self, x, y):
-        if self.pixel_centro is None or self.viewport_delta_vertical is None or self.viewport_delta_horizontal is None:
-            raise ValueError("Primero hay que obtener las dimensiones del viewport")
-
-        if isinstance(x, bool) or isinstance(y, bool):
-            raise TypeError("Las dimensiones del pixel deben ser enteros")
-
-        if not isinstance(x, int) or not isinstance(y, int):
-            raise TypeError("Las dimensiones deben ser enteros")
-
-        if x < 0 or y < 0:
-            raise ValueError("Las dimensiones del pixel deben ser validas")
-
-        cuadricula_horizontal = self.viewport_delta_horizontal.producto_escalar(x)
-        cuadricula_vertical = self.viewport_delta_vertical.producto_escalar(y)
-
-        ubicacion_pixel = self.pixel_centro.suma_vectores(cuadricula_horizontal).suma_vectores(cuadricula_vertical)
-
-        return ubicacion_pixel
-
     def obtener_rayo(self, x, y, offset_x=0.0, offset_y=0.0):
         if self.pixel_centro is None:
             raise RuntimeError("Debe llamar a calcular_viewport antes de obtener rayos")

@@ -36,7 +36,7 @@ def main():
     ruta = Path(args.archivo) 
 
     if not ruta.exists():
-        print("No exite")
+        print("No existe")
         sys.exit(1)
 
     if ruta.suffix.lower() != ".json": 
