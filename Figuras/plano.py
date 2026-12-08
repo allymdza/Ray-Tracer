@@ -1,13 +1,23 @@
+from math import isfinite
 from vectores import vectores
+
+
 class plano:
 
-    def __init__(self, punto, normal, color=None):
+    def __init__(self, punto, normal, color=None, reflectividad=0.0):
         if not isinstance(punto, vectores) or not isinstance(normal, vectores):
             raise TypeError("El plano debe componerse por vectores")
-        
+
+        if isinstance(reflectividad, bool) or not isinstance(reflectividad, (int, float)):
+            raise TypeError("La reflectividad debe ser un numero")
+
+        if not isfinite(reflectividad) or reflectividad < 0 or reflectividad > 1:
+            raise ValueError("La reflectividad debe estar entre 0 y 1")
+
         self.punto = punto
         self.normal = normal.normalizar_vector()
         self.color = color if color is not None else vectores(1.0, 1.0, 1.0)
+        self.reflectividad = float(reflectividad)
 
     def intersecciona(self, rayo, hit_info, tmin = 0.001, tmax= float("inf")):
         denom = rayo.direccion.producto_punto(self.normal) #si el rayo toca la normal (el producto punto es 0), es perpendicular al plano. no se tocan el rayo y plano
@@ -32,5 +42,6 @@ class plano:
         hit_info.punto = rayo.parametrica(t)
         hit_info.normal = self.normal
         hit_info.color = self.color
+        hit_info.reflectividad = self.reflectividad
 
         return True

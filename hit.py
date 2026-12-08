@@ -2,6 +2,7 @@ from vectores import vectores
 from rayo import rayo as Rayo
 from collections.abc import Iterable
 
+
 class hit_info:
     # Guarda la informacion del punto más cercano al rayo (el que se colorea)
 
@@ -10,7 +11,8 @@ class hit_info:
         self.t = 0.0
         self.normal = None
         self.color = None
-   
+        self.reflectividad = 0.0
+
 
 class hit_lista:
  # Mira una lista de todas las figuras que toca el rayo y selecciona al que el rayo toca primero (el que se colorea)
@@ -49,14 +51,14 @@ class hit_lista:
         mas_cercano = tmax #todavia no checamos nada
 
         for obj in self.figuras:
+            info_temporal.reflectividad = 0.0
             if obj.intersecciona(rayo, info_temporal, tmin, mas_cercano):
                 toca_algo = True
                 mas_cercano = info_temporal.t
                 info_hit.punto = info_temporal.punto
                 info_hit.t = info_temporal.t
-                info_hit.normal =info_temporal.normal
+                info_hit.normal = info_temporal.normal
                 info_hit.color = info_temporal.color
+                info_hit.reflectividad = info_temporal.reflectividad
 
         return toca_algo #si es falso el rayo va hasta el fondo
-
-
