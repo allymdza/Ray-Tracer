@@ -30,7 +30,7 @@ python3 main.py escena.json salida.ppm -- trabajadores n
 ## Pruebas
 ```bash
 #Ejecutar la suite de pruebas unitarias
-pytest
+python3 -m pytest Tests
 ```
 
 ## Escenas
