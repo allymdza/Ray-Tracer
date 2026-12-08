@@ -1,7 +1,8 @@
 from camara import camara
 from camara import imagen
 from concurrent.futures import ProcessPoolExecutor
-from functools import partial 
+from functools import partial
+from vectores import vectores
 from iluminacion import iluminador
 #concurrent.futures es una biblioteca que permite ejecutar tareas en paralelo, y ProcessPollExecutor
 #crea pools, que son como grupos de trabajadores, es decir, procesos independientes; cada trabajador 
@@ -25,6 +26,14 @@ def _validar_iluminador(ilum):
 lo que hace callable revisa si lo que se obtuvo se puede ejecutar como metodo o funcion, si no existe o no es
 ejecutable, el not callable da True y lanza el error"""
 
+def _validar_muestras(muestras):
+    if isinstance(muestras, bool):
+        raise TypeError("Las muestras deben ser de tipo numerico")
+    if not isinstance(muestras, int):
+        raise TypeError("Las muestras deben ser enteros")
+    if muestras < 1:
+        raise ValueError("La cantidad de muestras debe ser mayor o igual a 1")
+
 
 class render:
     def validar_parametros(self, imag, cam, ilum):
@@ -47,7 +56,7 @@ class render:
         _validar_iluminador(ilum)
 
 
-    def __init__(self, imag, cam, ilum , trabajadores=1):
+    def __init__(self, imag, cam, ilum , trabajadores=1, muestras=1):
         if isinstance(trabajadores, bool):
             raise TypeError("Los trabajadores deben ser de tipo numerico")
 
@@ -57,11 +66,13 @@ class render:
         if trabajadores < 1:
             raise ValueError("La cantidad de trabajadores debe ser valida")
 
+        _validar_muestras(muestras)
         self.validar_parametros(imag, cam, ilum)
         self.imagen = imag
         self.camara = cam
         self.iluminador = ilum
         self.trabajadores = trabajadores
+        self.muestras = muestras
 
     def render(self):
         self.validar_parametros(self.imagen, self.camara, self.iluminador)
@@ -70,7 +81,7 @@ class render:
         filas = [] #guardar el recorrido de los pixeles por fila
         if self.trabajadores == 1: #recorrido secuencial
             for y in range(self.imagen.altura): #range ya va de 0 a n-1
-                filas.append(renderizar_fila(y, self.imagen.ancho, self.camara, self.iluminador)) 
+                filas.append(renderizar_fila(y, self.imagen.ancho, self.camara, self.iluminador, self.muestras)) 
                 #añadir al final la lista las filas renderizadas, en el indice y, hasta las columnas de la imagen
                 #y necesitamos la camara porque sabe las posiciones de los pixeles
         else:
@@ -81,6 +92,7 @@ class render:
                 ancho= self.imagen.ancho,
                 camara = self.camara,
                 iluminador = self.iluminador,
+                muestras = self.muestras,
             )
             
             with ProcessPoolExecutor(max_workers=max_trabajadores) as executor:
@@ -90,7 +102,7 @@ class render:
 
 
 #recorrer una sola fila, barriendo las columnas, esto sabe como construir una fila
-def renderizar_fila(ind_fila, ancho, camara, iluminador):
+def renderizar_fila(ind_fila, ancho, camara, iluminador, muestras=1):
     if isinstance(ind_fila, bool) or isinstance(ancho, bool):
         raise TypeError("Valores inválidos para *y* o para el numero de columnas de la fila")
 
@@ -103,16 +115,36 @@ def renderizar_fila(ind_fila, ancho, camara, iluminador):
     if ancho < 1:
         raise ValueError("El ancho debe ser mayor o igual a 1")
     
+    _validar_muestras(muestras)
     _validar_camara(camara)
     _validar_iluminador(iluminador)
 
     fila = []
-    for x in range(ancho):
-        rayo_camara = camara.obtener_rayo(x,ind_fila) #genera el rayo del pixel
-        color_pixel = iluminador.trazar_rayo(rayo_camara) #calcula el color
-        fila.append(color_pixel)
-    return fila  
+    if muestras == 1:
+        for x in range(ancho):
+            rayo_camara = camara.obtener_rayo(x,ind_fila) #genera el rayo del pixel
+            color_pixel = iluminador.trazar_rayo(rayo_camara) #calcula el color
+            fila.append(color_pixel)
+        return fila 
 
+    desplazamientos = [(i + 0.5) / muestras - 0.5 for i in range(muestras)]
+    inverso_total = 1.0 / (muestras * muestras)
+
+    for x in range(ancho):
+        color_acum = vectores(0.0, 0.0, 0.0)
+        for desp_y in desplazamientos:
+            for desp_x in desplazamientos:
+                rayo_camara = camara.obtener_rayo(
+                    x,
+                    ind_fila,
+                    offset_x=desp_x,
+                    offset_y=desp_y,
+                )
+                color_muestra = iluminador.trazar_rayo(rayo_camara)
+                color_acum = color_acum.suma_vectores(color_muestra)
+        fila.append(color_acum.producto_escalar(inverso_total))
+
+    return fila 
 """
 if __name__ == "__main__":
     este bloque solo se ejecuta si corremos este archivo directamente, es importante al usar ProcessPoolExecutor, 
@@ -130,4 +162,4 @@ if __name__ == "__main__":
     filas_2 = r_paralelo.render()
 
     print("¿Resultados idénticos?:", filas_1 == filas_2)
-"""  
+"""

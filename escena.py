@@ -2,6 +2,7 @@ import json
 from vectores import vectores
 from Figuras.plano import plano
 from Figuras.esfera import esfera
+from Figuras.cubo import cubo
 from camara import imagen
 from camara import camara
 from iluminacion import luz_puntual
@@ -104,6 +105,22 @@ def validar_fondo(fondo):
 def validar_luz_ambiental(seccion):
     numero_no_negativo(seccion["luz_ambiental"])
 
+def validar_max_rebotes(datos):
+    if "max_rebotes" in datos:
+        valor = datos["max_rebotes"]
+        if isinstance(valor, bool) or not isinstance(valor, int):
+            raise ErrorEscena("max_rebotes debe ser un numero entero")
+        if valor < 0:
+            raise ErrorEscena("max_rebotes no puede ser negativo")
+
+def validar_reflectividad(objeto):
+    if "reflectividad" in objeto:
+        r = objeto["reflectividad"]
+        if isinstance(r, bool) or not isinstance(r, (int, float)):
+            raise ErrorEscena("la reflectividad no es un numero")
+        if not math.isfinite(r) or r < 0 or r > 1:
+            raise ErrorEscena("la reflectividad debe estar entre 0 y 1")
+
 def validar_luces(luces):
     if not isinstance(luces, list):
         raise ErrorEscena("debe ser una lista")
@@ -124,6 +141,7 @@ def validar_esfera(objeto):
     validar_tripleta(centro)
     numero_positivo(radio)
     validar_color(color)
+    validar_reflectividad(objeto)
 
 def validar_plano(objeto):
     oblig = ["punto", "normal", "color"]
@@ -136,6 +154,18 @@ def validar_plano(objeto):
     if normal == [0,0,0]:
         raise ErrorEscena("la normal son 0")
     validar_color(color)
+    validar_reflectividad(objeto)
+
+def validar_cubo(objeto):
+    oblig = ["centro", "lado", "color"]
+    validar_campos(objeto, oblig)
+    centro = objeto["centro"]
+    lado = objeto["lado"]
+    color = objeto["color"]
+    validar_tripleta(centro)
+    numero_positivo(lado)
+    validar_color(color)
+    validar_reflectividad(objeto)
 
 def validar_objetos(objetos):
     if not isinstance(objetos, list):
@@ -150,6 +180,8 @@ def validar_objetos(objetos):
             validar_esfera(objeto)
         elif tipo == "plano":
             validar_plano(objeto)
+        elif tipo == "cubo":
+            validar_cubo(objeto)
         else:
             raise ErrorEscena("no es un objeto valido")
 
@@ -159,6 +191,7 @@ def validar_escena(datos):
     validar_camara(datos["camara"])
     validar_fondo(datos["fondo"])
     validar_luz_ambiental(datos)
+    validar_max_rebotes(datos)
     validar_luces(datos["luces"])
     validar_objetos(datos["objetos"])
 
@@ -184,11 +217,15 @@ def construir_objetos(objetos):
     escena_objetos = hit_lista()
     for objeto in objetos:
         tipo = objeto["tipo"]
+        refl = objeto.get("reflectividad", 0.0)
         if tipo == "esfera":
-            obj = esfera(a_vector(objeto["centro"]), radio = objeto["radio"])
+            obj = esfera(a_vector(objeto["centro"]), radio=objeto["radio"], reflectividad=refl)
             obj.color = a_vector(objeto["color"])
         elif tipo == "plano":
-            obj = plano(a_vector(objeto["punto"]), a_vector(objeto["normal"]))
+            obj = plano(a_vector(objeto["punto"]), a_vector(objeto["normal"]), reflectividad=refl)
+            obj.color = a_vector(objeto["color"])
+        elif tipo == "cubo":
+            obj = cubo(a_vector(objeto["centro"]), lado=objeto["lado"], reflectividad=refl)
             obj.color = a_vector(objeto["color"])
         escena_objetos.agregar(obj)
     return escena_objetos
@@ -201,7 +238,8 @@ def construir_escena(datos):
     luz_ambiental = datos["luz_ambiental"]
     luces = construir_luces(datos["luces"])
     objetos = construir_objetos(datos["objetos"])
-    ilum = iluminador(objetos, luces, luz_ambiental, color_fondo = fondo)
+    max_rebotes = datos.get("max_rebotes", 3)
+    ilum = iluminador(objetos, luces, luz_ambiental, color_fondo = fondo, max_rebotes = max_rebotes)
     return {
         "imagen": img,
         "camara": cam,

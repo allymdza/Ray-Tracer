@@ -16,6 +16,11 @@ Proyecto final - Ray tracer
 **Fecha:**
 7 de diciembre de 2026
 
+> Esta declaración es obligatoria en toda tarea, práctica y en el proyecto final.
+> **No da ni quita puntos**: es un reporte adicional que se revisa aparte y se
+> devuelve con comentarios. **No se evalúa cuánta IA usaron**, sino si pueden
+> dar cuenta de lo que entregaron.
+
 ---
 
 ## 0. ¿Se usó IA en esta actividad?
@@ -30,8 +35,6 @@ Proyecto final - Ray tracer
 | Herramienta | Versión o modelo, si lo saben |
 |---|---|
 | Gemini | 4 Hydrogen |
-| Gemini | Automático |
-| Chat GPT | GPT-6 |
 
 > Cuenta también el autocompletado del editor (Copilot y similares). Si sólo
 > fue eso, basta con decirlo en un renglón y seguir al punto 4.
@@ -54,6 +57,8 @@ Proyecto final - Ray tracer
 | Para saber como utlizar mejor Git y evitar crear conflictos innecesarios | flujo de Git e implementación (o intento de) git flow |
 | Identificación de errores y sugerencias para mejorar las validaciones | escena.py |
 | Para una revisión completa para corregir ortografía y deslices | N/A |
+| Para optimizar el código | iluminacion.py, render.py |
+| Para generar las pruebas de iluminacion.py | test_iluminacion.py |
 
 > Sean específicos. *"Para la tarea"* no dice nada.
 > *"Para generar las pruebas de `minimo_de_llaves`"* sí.
@@ -148,20 +153,10 @@ Dame una revisada a los archivos para encontrar errores notorios de ortografía
 | Explicación de dónde estaba la diferencia (como lo entendí, bordes más "suaves"), y me sugirió hacer otro JSON para ver la diferencia con los bordes en una reflexión | Modificado y descartado | Noté la diferencia de los bordes suaves entre la presencia y ausencia del multimuestreo. No obstante, para no revolver mucho el repositorio, las fui eliminando. Véase, vi el cambio, y borré los ppms y JSONs para limpiar | Estuvo a lo largo de unos commits, pero fue eliminado. No presente actualmente |
 | Explicación de un método obsoleto en camara.py que efectivamente no llama render.py | Aceptado, modificado y descartado | Véase pues, acepté tras un chequeo que ese método no tenía uso alguno en funcionalidad o tests, modifiqué el archivo, y descarté ese método. 3 en 1. | Eliminado (`camara.py`) |
 
-### 4.1 Si la usaron para el análisis: el contraste
+> **"Lo descartamos" es una respuesta excelente**, si dicen por qué.
+> Una declaración donde todo se aceptó sin cambios es una declaración que
+> no muestra criterio.
 
-Se les pidió intentarlo primero por su cuenta. Si lo hicieron así:
-
-| | |
-|---|---|
-| ¿Qué encontró la herramienta que ustedes **no** habían notado? | Que hacía falta modificar algunos archivos que utilizaban iluminacion, y que habiamos olvidado modificar|
-| ¿Qué **no** encontró, que en este curso sí consideramos un problema? | |
-
-> La segunda es la que más nos interesa. Una herramienta suele no señalar la
-> duplicación de código, porque el programa funciona igual. Ustedes ya saben
-> por qué eso sí importa.
->
-> Si no usaron IA para el análisis, escriban *"no aplica"*.
 
 ### 4.2 ¿Cómo verificaron que lo que incorporaron era correcto?
 
@@ -170,6 +165,7 @@ Se investigó aparte en el internet, usando videos, foros y páginas donde expli
 Corriendo las pruebas y verificando que ahora si los test funcionan, y justo lo que vimos en el curso, de que si una prueba no pasa, no hay solo que modificar las pruebas, sino ver realmente por qué esta fallando.
 
 Al hacerse las pruebas se vio que si eran necesario considerar casos que no vimos por nosotros mismo, y corregir los pequeños errores señalados fueran en código, o textuales. 
+Se investigo aparte en el internet, usando videos, foros y paginas donde explicaban el concepto con el contexto de Ray Tracer. Se usó también como fuente el libro "The Ray Tracer Challenge: A Test-Driven Guide to Your First 3D Renderer" de Jamis Buck
 
 > Una prueba que escribieron, una ejecución, un contraste contra las notas de
 > clase o contra el enunciado. *"Lo revisamos"* no es una verificación.
@@ -182,8 +178,6 @@ Al hacerse las pruebas se vio que si eran necesario considerar casos que no vimo
 
 Ninguno para explicación de viewport. En cuanto a conceptos y aplicaciones en general, fue algo confuso en un inicio ya que solo se explicó cómo estructurar un Ray-Tracer una vez en clase y aún así hubo un par de dudas de cómo se relacionaban las partes del proyecto entre sí (un asunto del paro, no de los docentes). Por ejemplo, para la parte de la iluminación del Ray-Tracer me fue un poco difícil discernir a qué se refería la luz puntual o un iluminador, porque solo por el nombre suenan similares y se puede confundir la función que cumple cada uno en una escena. Se requirió una labor de investigación adicional para definir bien cada punto del proyecto y más considerando que la Inteligencia Artificial en estos casos por lo general se limita a explicar conceptos de manera algo superficial pero al momento de hacer implementaciones parece que inventa cosas o no es capaz de explicar bien de dónde provienen sus propuestas; así como su naturaleza cambiante de dictar un juicio, y retractarse uno o dos prompts más adelante. 
 
-Para el caso en donde pedí generar algunas pruebas para el render, me dió una plantilla para pruebas un poco genérica pero al pedirle la idea las logré incorporar a nuestro proyecto.
-
 > Concreta. No *"a veces se equivoca"*, sino *"propuso pruebas sólo para
 > m = 4 y nunca para órdenes impares, porque no conocía la definición del
 > laboratorio"*.
@@ -193,6 +187,7 @@ Para el caso en donde pedí generar algunas pruebas para el render, me dió una 
 Investigar más afondo para resolver dudas con la IA en vez de pedir que explique el concepto desde cero. Personalmente, no terminar la declaración media hora antes.
 
 Revisar bien los archivos y tener en cuenta que si modifique algun archivo, puede que otro archivo tambien se deba de modificar.
+Investigar más afondo para resolver dudas con la IA en vez de pedir que explique el concepto desde cero
 
 ---
 
@@ -202,9 +197,8 @@ Revisar bien los archivos y tener en cuenta que si modifique algun archivo, pued
 > independientemente de las herramientas que hayamos utilizado.
 
 | Nombre | Número de cuenta |
-|---|---|
-| Mendoza Aragón Edith Alejandra | 323238702 |
-| Correa Merino Fernanda | 323145673 |
-| Pérez Hernández Francisco Gadiel | 323183839 |
+| Mendoza Aragón Edith Alejandra | 323238702 |  
+| Correa Merino Fernanda | 323145673 |  
+| Pérez Hernández Francisco Gadiel | 323183839 |  
+| Guadalupe Balanzar Ruth Sarai | 426008031 |
 | Campos Mendoza Alondra | 323143363 |
-| Guadalupe Balanzar Ruth Sarai | 426008031

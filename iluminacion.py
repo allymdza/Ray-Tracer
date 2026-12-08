@@ -29,7 +29,7 @@ class iluminador:
     EPSILON = 0.001
     TOLERANCIA_CERO = 1e-8
 
-    def __init__(self, objetos, luces, luz_ambiental, color_fondo=None):
+    def __init__(self, objetos, luces, luz_ambiental, color_fondo=None, max_rebotes=3):
         if objetos is None or not callable(getattr(objetos, "primer_hit", None)):
             raise TypeError("objetos debe implementar un método primer_hit()")
         self.luces = []
@@ -41,6 +41,10 @@ class iluminador:
         luz_amb_val = validar_numero(luz_ambiental, "La luz ambiental")
         if luz_amb_val < 0:
             raise ValueError("La luz ambiental no puede ser negativa")
+        if isinstance(max_rebotes, bool) or not isinstance(max_rebotes, int):
+            raise TypeError("max_rebotes debe ser un entero")
+        if max_rebotes < 0:
+            raise ValueError("max_rebotes no puede ser negativo")
         self.objetos = objetos
         self.luz_ambiental = luz_amb_val
         self.color_fondo = (
@@ -48,6 +52,7 @@ class iluminador:
             if color_fondo is None
             else self.limitar_color(color_fondo)
         )
+        self.max_rebotes = max_rebotes
 
     def agregar_luz(self, luz):
         if not isinstance(luz, luz_puntual):
@@ -112,14 +117,41 @@ class iluminador:
         color_resultado = color.producto_escalar(factor_luz)
         return self.limitar_color(color_resultado)
 
-    def trazar_rayo(self, rayo_primario):
+    def trazar_rayo(self, rayo_primario, profundidad=None):
         if not isinstance(rayo_primario, rayo):
             raise TypeError("Debe ser un rayo válido")
+        if profundidad is None:
+            profundidad = self.max_rebotes
+        elif isinstance(profundidad, bool) or not isinstance(profundidad, int):
+            raise TypeError("La profundidad debe ser un entero")
+        elif profundidad < 0:
+            raise ValueError("La profundidad no puede ser negativa")
+
         info = hit_info()
         if not self.objetos.primer_hit(rayo_primario, info, tmin=self.EPSILON):
             return self.color_fondo
+
         normal = info.normal
         if rayo_primario.direccion.producto_punto(normal) > 0.0:
             normal = normal.producto_escalar(-1.0)
         color = info.color if info.color is not None else vectores(1.0, 1.0, 1.0)
-        return self.calcular_iluminacion(info.punto, normal, color)
+        color_local = self.calcular_iluminacion(info.punto, normal, color)
+
+        reflectividad = info.reflectividad
+        if reflectividad <= 0.0 or profundidad == 0:
+            return color_local
+
+        d_unit = rayo_primario.direccion.normalizar_vector()
+        n_unit = normal.normalizar_vector()
+        d_punto_n = d_unit.producto_punto(n_unit)
+        dir_reflejada = d_unit.resta_vectores(n_unit.producto_escalar(2.0 * d_punto_n))
+        origen_reflejado = info.punto.suma_vectores(n_unit.producto_escalar(self.EPSILON))
+
+        rayo_reflejado = rayo(origen_reflejado, dir_reflejada)
+        color_reflejado = self.trazar_rayo(rayo_reflejado, profundidad - 1)
+
+        color_final = (
+            color_local.producto_escalar(1.0 - reflectividad)
+            .suma_vectores(color_reflejado.producto_escalar(reflectividad))
+        )
+        return self.limitar_color(color_final)
