@@ -1,0 +1,173 @@
+{
+  "imagen": {
+    "ancho": 400,
+    "alto": 300
+  },
+  "camara": {
+    "posicion": [2.0, 0.9, 5.5],
+    "mira_a": [0.0, 0.35, 0.0],
+    "fov": 56
+  },
+  "fondo": [0.35, 0.72, 0.90],
+  "luz_ambiental": 0.18,
+  "max_rebotes": 2,
+  "luces": [
+    {
+      "posicion": [4.5, 5.5, 5.5],
+      "intensidad": 0.78
+    },
+    {
+      "posicion": [-4.0, 3.5, 4.5],
+      "intensidad": 0.28
+    }
+  ],
+  "objetos": [
+    {
+      "tipo": "plano",
+      "punto": [0.0, -0.75, 0.0],
+      "normal": [0.0, 1.0, 0.0],
+      "color": [0.90, 0.82, 0.58],
+      "reflectividad": 0.35
+    },
+    {
+      "tipo": "cubo",
+      "centro": [0.0, 0.60, 0.0],
+      "lado": 2.00,
+      "color": [0.98, 0.88, 0.14],
+      "reflectividad": 0.08
+    },
+    {
+      "tipo": "cubo",
+      "centro": [0.0, -1.02, 0.0],
+      "lado": 2.04,
+      "color": [0.96, 0.96, 0.96],
+      "reflectividad": 0.05
+    },
+    {
+      "tipo": "cubo",
+      "centro": [0.0, -1.29, 0.0],
+      "lado": 2.08,
+      "color": [0.48, 0.27, 0.12],
+      "reflectividad": 0.05
+    },
+    {
+      "tipo": "esfera",
+      "centro": [-0.34, 1.00, 0.92],
+      "radio": 0.34,
+      "color": [0.98, 0.98, 0.98],
+      "reflectividad": 0.15
+    },
+    {
+      "tipo": "esfera",
+      "centro": [0.34, 1.00, 0.92],
+      "radio": 0.34,
+      "color": [0.98, 0.98, 0.98],
+      "reflectividad": 0.15
+    },
+    {
+      "tipo": "esfera",
+      "centro": [-0.32, 1.00, 1.15],
+      "radio": 0.16,
+      "color": [0.15, 0.68, 0.95],
+      "reflectividad": 0.25
+    },
+    {
+      "tipo": "esfera",
+      "centro": [0.32, 1.00, 1.15],
+      "radio": 0.16,
+      "color": [0.15, 0.68, 0.95],
+      "reflectividad": 0.25
+    },
+    {
+      "tipo": "esfera",
+      "centro": [-0.31, 1.00, 1.25],
+      "radio": 0.085,
+      "color": [0.04, 0.04, 0.06],
+      "reflectividad": 0.55
+    },
+    {
+      "tipo": "esfera",
+      "centro": [0.31, 1.00, 1.25],
+      "radio": 0.085,
+      "color": [0.04, 0.04, 0.06],
+      "reflectividad": 0.55
+    },
+    {
+      "tipo": "esfera",
+      "centro": [0.0, 0.72, 1.10],
+      "radio": 0.15,
+      "color": [0.98, 0.88, 0.14],
+      "reflectividad": 0.08
+    },
+    {
+      "tipo": "esfera",
+      "centro": [0.0, 0.36, 0.86],
+      "radio": 0.26,
+      "color": [0.42, 0.06, 0.10],
+      "reflectividad": 0.05
+    },
+    {
+      "tipo": "cubo",
+      "centro": [-0.10, 0.44, 1.06],
+      "lado": 0.15,
+      "color": [0.99, 0.99, 0.99],
+      "reflectividad": 0.05
+    },
+    {
+      "tipo": "cubo",
+      "centro": [0.10, 0.44, 1.06],
+      "lado": 0.15,
+      "color": [0.99, 0.99, 0.99],
+      "reflectividad": 0.05
+    },
+    {
+      "tipo": "esfera",
+      "centro": [-0.62, 0.58, 0.94],
+      "radio": 0.13,
+      "color": [0.95, 0.48, 0.45],
+      "reflectividad": 0.05
+    },
+    {
+      "tipo": "esfera",
+      "centro": [0.62, 0.58, 0.94],
+      "radio": 0.13,
+      "color": [0.95, 0.48, 0.45],
+      "reflectividad": 0.05
+    },
+    {
+      "tipo": "cubo",
+      "centro": [0.0, -0.14, 1.05],
+      "lado": 0.18,
+      "color": [0.88, 0.10, 0.12],
+      "reflectividad": 0.15
+    },
+    {
+      "tipo": "cubo",
+      "centro": [0.0, -0.34, 1.07],
+      "lado": 0.16,
+      "color": [0.88, 0.10, 0.12],
+      "reflectividad": 0.15
+    },
+    {
+      "tipo": "esfera",
+      "centro": [-2.05, 0.55, -0.30],
+      "radio": 0.65,
+      "color": [0.82, 0.92, 1.00],
+      "reflectividad": 0.85
+    },
+    {
+      "tipo": "esfera",
+      "centro": [1.95, 1.15, -0.50],
+      "radio": 0.45,
+      "color": [0.90, 0.85, 1.00],
+      "reflectividad": 0.85
+    },
+    {
+      "tipo": "esfera",
+      "centro": [1.75, -0.45, 0.85],
+      "radio": 0.30,
+      "color": [0.75, 0.95, 0.95],
+      "reflectividad": 0.80
+    }
+  ]
+}
